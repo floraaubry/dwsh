@@ -1,0 +1,71 @@
+// Edit this file to add or change information.
+const FRAGMENTS = [
+  [1, 1, 2, 3, 5],
+  [5, 5, 5, 5, 15],
+  [15, 15, 15, 15, 50],
+  [50, 50, 50, 50, 100],
+  [100, 100, 100, 100, 100]
+];
+const HEROES = [
+  {"name": "Guy", "troop": "Fighter", "season": 1, "unlock": "Day 1", "skill": "Samurai's Gift", "passive": "Idle food from Adventure +35%.", "stars": ["Food +10%", "Energy recovery +5% and 50 free energy daily", "Food +25%", "Energy recovery +10% and 100 free energy daily", "Food +50%"]},
+  {"name": "Catherine & Rex", "troop": "Fighter", "season": 1, "unlock": "Day 1", "skill": "Sharp Senses", "passive": "5 free radar events daily, radar food +15%.", "stars": ["+5 free tasks", "Radar food +10%", "Radar food +15%", "+10 free tasks", "Radar food +25%"]},
+  {"name": "Megan", "troop": "Shooter", "season": 1, "unlock": "Day 7", "skill": "Genius Architect", "passive": "+20 min free construction time, construction resource cost -35%.", "stars": ["Speed +5%", "+60 min free time", "Speed +15%", "+120 min free time", "Speed +30%"]},
+  {"name": "Evans", "troop": "Shooter", "season": 1, "unlock": "Day 7", "skill": "Transformation Master", "passive": "100 free gears daily.", "stars": ["+50 gears daily", "+250 gears daily", "Vehicle upgrade gear cost -10%", "Vehicle speed +10%", "Vehicle skill damage +500%"]},
+  {"name": "Corleone", "troop": "Rider", "season": 1, "unlock": "Day 14", "skill": "Scientist", "passive": "20 min free research time, research resource cost -35%.", "stars": ["Speed +5%", "+60 min free time", "Speed +15%", "+120 min free time", "Speed +30%"]},
+  {"name": "Quinn", "troop": "Rider", "season": 1, "unlock": "Day 16", "skill": "Butcher Instructor", "passive": "Training resource cost -35%.", "stars": ["Training speed +5%, Alliance Duel points +5%", "Training speed +10%, Alliance Duel points +10%", "Training speed +15%, Alliance Duel points +15%", "Training speed +20%, Alliance Duel points +25%", "Training speed +100%, Alliance Duel points +50%"]},
+  {"name": "Tristan", "troop": "Fighter", "season": 1, "unlock": "Day 23", "skill": "Training Expert: Assaulter", "passive": "Fighter DEF +35%.", "stars": ["Fighter ATK +5%", "Fighter ATK +10%", "Fighter ATK +15%", "Fighter ATK +35%", "All Fighter battle damage +10%, even when not deployed"]},
+  {"name": "Natasha", "troop": "Shooter", "season": 1, "unlock": "Day 30", "skill": "Training Expert: Marksman", "passive": "Shooter DEF +35%.", "stars": ["Shooter ATK +5%", "Shooter ATK +10%", "Shooter ATK +15%", "Shooter ATK +35%", "All Shooter battle damage +10%, even when not deployed"]},
+  {"name": "Cyrus", "troop": "Rider", "season": 1, "unlock": "Day 37", "skill": "Training Expert: Rider", "passive": "Rider DEF +35%.", "stars": ["Rider ATK +5%", "Rider ATK +10%", "Rider ATK +15%", "Rider ATK +35%", "All Rider battle damage +10%, even when not deployed"]},
+  {"name": "Francis", "troop": "Fighter", "season": 2, "unlock": "", "skill": "Heart of Steel", "passive": "Fighter HP +35%.", "stars": ["Fighter battle damage +5%", "Fighter battle damage +8%", "Fighter battle damage +12%", "Fighter battle damage +18%", "Fighter battle damage +25%"]},
+  {"name": "Margaret", "troop": "Shooter", "season": 2, "unlock": "", "skill": "Eye of Precision", "passive": "Shooter HP +35%.", "stars": ["Shooter battle damage +5%", "Shooter battle damage +8%", "Shooter battle damage +12%", "Shooter battle damage +18%", "Shooter battle damage +25%"]},
+  {"name": "Marcia", "troop": "Rider", "season": 2, "unlock": "", "skill": "Shadow of Gale", "passive": "Rider HP +35%.", "stars": ["Rider battle damage +5%", "Rider battle damage +8%", "Rider battle damage +12%", "Rider battle damage +18%", "Rider battle damage +25%"]},
+  {"name": "Lan", "troop": "Fighter", "season": 3, "unlock": "", "skill": "Killer Instinct", "passive": "Fighter ATK +35%.", "stars": ["Troop skill damage +5%", "Troop skill damage +8%", "Troop skill damage +12%", "Troop skill damage +18%", "Troop skill damage +25%"]},
+  {"name": "Darian", "troop": "Shooter", "season": 3, "unlock": "", "skill": "Supreme Glory", "passive": "Shooter ATK +35%.", "stars": ["Troop skill damage +5%", "Troop skill damage +8%", "Troop skill damage +12%", "Troop skill damage +18%", "Troop skill damage +25%"]},
+  {"name": "Katrina", "troop": "Rider", "season": 3, "unlock": "", "skill": "Ironclad Rush", "passive": "Rider attack damage +35%.", "stars": ["Troop normal attack damage +5%", "Troop normal attack damage +8%", "Troop normal attack damage +12%", "Troop normal attack damage +18%", "Troop normal attack damage +25%"]},
+  {"name": "Noah", "troop": "Fighter", "season": 4, "unlock": "", "skill": "Stand of Protection", "passive": "Fighter damage +35%.", "stars": ["Normal attack damage taken by the led troop reduced by 5%", "Normal attack damage taken by the led troop reduced by 8%", "Normal attack damage taken by the led troop reduced by 12%", "Normal attack damage taken by the led troop reduced by 18%", "Normal attack damage taken by the led troop reduced by 25%"]},
+  {"name": "Rosa", "troop": "Shooter", "season": 4, "unlock": "", "skill": "Rainbow Shield", "passive": "Shooter damage +35%.", "stars": ["Counterattack damage taken by the led troop reduced by 5%", "Counterattack damage taken by the led troop reduced by 8%", "Counterattack damage taken by the led troop reduced by 12%", "Counterattack damage taken by the led troop reduced by 18%", "Counterattack damage taken by the led troop reduced by 25%"]},
+  {"name": "Lucas", "troop": "Rider", "season": 4, "unlock": "", "skill": "Indomitable Will", "passive": "Rider damage +35%.", "stars": ["Counterattack damage taken by the led troop reduced by 5%", "Counterattack damage taken by the led troop reduced by 8%", "Counterattack damage taken by the led troop reduced by 12%", "Counterattack damage taken by the led troop reduced by 18%", "Counterattack damage taken by the led troop reduced by 25%"]}
+];
+const WATCHTOWER = [
+  [2, []],
+  [3, [["Hunter's Hut", "2"]]],
+  [4, [["Dorm", "2"], ["Kitchen", "3"]]],
+  [5, [["Power Plant", "4"], ["Lumber Mill", "4"]]],
+  [6, [["Scrapyard", "5"], ["Lumber Mill", "5"]]],
+  [7, [["Hunter's Hut", "6"]]],
+  [8, [["Scrapyard", "7"], ["Power Plant", "7"]]],
+  [9, [["Alliance Hall", "8"]]],
+  [10, [["Fighter Camp", "9"], ["Research Center", "9"]]],
+  [11, [["Shooter Camp", "10"], ["Alliance Hall", "10"]]],
+  [12, [["Rider Camp", "11"], ["Alliance Hall", "11"]]],
+  [13, [["Military Camp", "12"], ["Alliance Hall", "12"]]],
+  [14, [["Research Center", "13"], ["Alliance Hall", "13"]]],
+  [15, [["Alliance Hall", "14"], ["Fighter Camp", "14"]]],
+  [16, [["Alliance Hall", "15"], ["Fighter Camp", "15"]]],
+  [17, [["Alliance Hall", "16"], ["Rider Camp", "16"]]],
+  [18, [["Alliance Hall", "17"], ["Research Center", "17"]]],
+  [19, [["Alliance Hall", "18"], ["Fighter Camp", "18"]]],
+  [20, [["Alliance Hall", "19"], ["Shooter Camp", "19"]]],
+  [21, [["Alliance Hall", "20"], ["Rider Camp", "20"]]],
+  [22, [["Alliance Hall", "21"], ["Research Center", "21"]]],
+  [23, [["Alliance Hall", "22"], ["Fighter Camp", "22"]]],
+  [24, [["Alliance Hall", "23"], ["Shooter Camp", "23"]]],
+  [25, [["Alliance Hall", "24"], ["Rider Camp", "24"]]],
+  [26, [["Alliance Hall", "25"], ["Research Center", "25"]]],
+  [27, [["Alliance Hall", "26"], ["Fighter Camp", "26"]]],
+  [28, [["Alliance Hall", "27"], ["Shooter Camp", "27"]]],
+  [29, [["Alliance Hall", "28"], ["Rider Camp", "28"]]],
+  [30, [["Alliance Hall", "29"], ["Research Center", "29"]]]
+];
+const INDUSTRY = [
+  ["I1", [["Alliance Hall", "30"], ["Fighter Camp", "30"]], "900"],
+  ["I2", [["Alliance Hall", "I1"], ["Shooter Camp", "I1"]], "1,100"],
+  ["I3", [["Alliance Hall", "I2"], ["Rider Camp", "I2"]], "1,300"],
+  ["I4", [["Alliance Hall", "I3"], ["Fighter Camp", "I3"]], "1,550"],
+  ["I5", [["Alliance Hall", "I4"], ["Shooter Camp", "I4"]], "1,850"],
+  ["I6", [["Alliance Hall", "I5"], ["Rider Camp", "I5"]], "1,500"],
+  ["I7", [["Alliance Hall", "I6"], ["Fighter Camp", "I6"]], "1,600"],
+  ["I8", [["Alliance Hall", "I7"], ["Shooter Camp", "I7"]], "1,750"],
+  ["I9", [["Alliance Hall", "I8"], ["Rider Camp", "I8"]], "2,000"],
+  ["I10", [["Alliance Hall", "I9"], ["Fighter Camp", "I9"]], "2,250"]
+];
