@@ -39,10 +39,22 @@
     </div>
     <form class="calc" id="calc">
       <h3 data-i18n="calcTitle">Fragment calculator</h3>
+      <div class="controls">
+        <label class="field"><span data-i18n="mode">Mode</span>
+          <select id="mode">
+            <option value="target" data-i18n="modeTarget">To star</option>
+            <option value="add" data-i18n="modeAdd">Add fragments</option>
+          </select>
+        </label>
+        <label class="field" id="amount-field" hidden><span data-i18n="amount">Fragments to add</span>
+          <input id="amount" type="number" min="0" step="1" inputmode="numeric" placeholder="0">
+        </label>
+      </div>
       <p class="hint" data-i18n="hint">Tap a star branch to set a level. Tap it again to go back one step.</p>
       <div class="picker" id="from"><p class="picker-title"><span data-i18n="from">From</span> <b></b></p><div class="star-row" role="group" aria-label="From level" data-i18n-aria="fromLevel"></div></div>
       <div class="picker" id="to"><p class="picker-title"><span data-i18n="to">To</span> <b></b></p><div class="star-row" role="group" aria-label="To level" data-i18n-aria="toLevel"></div></div>
-      <output class="result" aria-live="polite"><b id="need"></b><span data-i18n="needed">fragments needed</span></output>
+      <output class="result" aria-live="polite"><b id="need"></b><span id="need-label"></span></output>
+      <p class="extra" id="extra" hidden></p>
     </form>
     <div class="grid stars-grid" id="list-fragments"></div>
   </section>

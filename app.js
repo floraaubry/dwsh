@@ -22,6 +22,15 @@ function renderFragments() {
 const costs = FRAGMENTS.flat();
 const levelName = (n) => n % 5 ? `${Math.floor(n / 5)}★ + ${t("step").toLowerCase()} ${n % 5}` : `${n / 5}★`;
 const level = { from: 0, to: costs.length };
+const sum = (x, y) => costs.slice(x, y).reduce((total, v) => total + v, 0);
+let mode = "target"; /* "target": pick the star to reach. "add": type how many fragments you have */
+
+/* Highest level reachable from `start` with `amount` fragments */
+function reach(start, amount) {
+  let n = start, left = amount;
+  while (n < costs.length && left >= costs[n]) left -= costs[n++];
+  return { n, left };
+}
 
 /* One star is five kite-shaped branches around the centre, top first, then left to right (counter-clockwise) */
 const point = (deg, r) => {
@@ -42,25 +51,45 @@ const starRow = (side) => FRAGMENTS.map((steps, s) => `
   </figure>`).join("");
 
 function calculate() {
-  const a = level.from, b = level.to;
-  const sum = (x, y) => costs.slice(x, y).reduce((t, v) => t + v, 0);
+  const adding = mode === "add";
+  const a = level.from;
+  const amount = Math.max(0, Math.floor(Number($("#amount").value) || 0));
+  const result = reach(a, amount);
+  const shown = { from: a, to: adding ? result.n : level.to };
   for (const side of ["from", "to"]) {
-    $(`#${side} .picker-title b`).textContent = levelName(level[side]);
+    const locked = adding && side === "to";
+    $(`#${side} .picker-title b`).textContent = levelName(shown[side]);
+    $(`#${side}`).classList.toggle("locked", locked);
     $$(`#${side} .branch`).forEach((p) => {
       const n = Number(p.dataset.n);
-      const on = n <= level[side];
+      const on = n <= shown[side];
       p.classList.toggle("on", on);
       p.classList.toggle("owned", on && side === "to" && n <= a);
       p.setAttribute("aria-pressed", on);
+      p.setAttribute("aria-disabled", locked);
+      p.setAttribute("tabindex", locked ? -1 : 0);
     });
   }
-  $("#need").textContent = sum(a, b);
+  $("#amount-field").hidden = !adding;
+  $("#extra").hidden = !adding;
+  if (!adding) {
+    $("#need").textContent = sum(a, level.to);
+    $("#need-label").textContent = t("needed");
+    return;
+  }
+  const maxed = result.n === costs.length;
+  $("#need").textContent = result.left;
+  $("#need-label").textContent = t("leftover");
+  const starEnd = (Math.floor(result.n / 5) + 1) * 5;
+  $("#extra").textContent = maxed ? t("maxed")
+    : `${t("nextStep", costs[result.n] - result.left)}\n${t("nextStar", sum(result.n, starEnd) - result.left)}`;
 }
 
 function pick(side, n) {
+  if (mode === "add" && side === "to") return;
   level[side] = level[side] === n ? n - 1 : n;
   /* keep the target at or above the start */
-  if (level.from > level.to) {
+  if (mode === "target" && level.from > level.to) {
     if (side === "from") level.to = level.from;
     else level.from = level.to;
   }
@@ -79,6 +108,12 @@ for (const side of ["from", "to"]) {
   row.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") choose(e); });
 }
 $("#calc").addEventListener("submit", (e) => e.preventDefault());
+$("#amount").addEventListener("input", calculate);
+$("#mode").addEventListener("change", () => {
+  mode = $("#mode").value;
+  if (mode === "target" && level.to < level.from) level.to = level.from;
+  calculate();
+});
 function renderStars() {
   for (const side of ["from", "to"]) $(`#${side} .star-row`).innerHTML = starRow(t(side));
   calculate();

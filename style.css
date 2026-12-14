@@ -116,6 +116,15 @@ h2 { margin: 0; font: 700 30px/1.1 var(--display); text-transform: uppercase; le
 .lang ul button { width: 100%; border-color: transparent; background: none; }
 .lang ul button:hover, .lang ul button[aria-current="true"] { background: #0e1011; border-color: var(--line); }
 
+.controls { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 22px; }
+.field { flex: 1 1 180px; max-width: 300px; display: grid; gap: 4px; color: var(--muted); font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+.field select, .field input { width: 100%; min-width: 0; height: 46px; padding: 0 12px; border: 1px solid var(--line); border-radius: 12px; background: #0e1011; color: var(--text); font: 500 16px var(--body); }
+.locked .branch { cursor: default; }
+.locked .branch:not(.on):hover { fill: #0e1011; }
+.locked .branch.on:hover { filter: none; }
+#to.locked .branch.on:hover { filter: none; }
+.extra { white-space: pre-line; margin: 4px 0 0; text-align: right; color: var(--muted); font-size: 13px; }
+
 /* view change */
 .view.enter > * { animation: rise .45s both cubic-bezier(.2, .8, .2, 1); }
 .view.enter .card { animation: rise .5s both cubic-bezier(.2, .8, .2, 1); animation-delay: calc(min(var(--i), 12) * 40ms); }
