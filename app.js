@@ -4,21 +4,23 @@ const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
 
 /* Fragments */
 const grandTotal = FRAGMENTS.flat().reduce((a, b) => a + b, 0);
-let running = 0;
-$("#list-fragments").innerHTML = FRAGMENTS.map((steps, i) => {
+function renderFragments() {
+  let running = 0;
+  $("#list-fragments").innerHTML = FRAGMENTS.map((steps, i) => {
   const total = steps.reduce((a, b) => a + b, 0);
   running += total;
   return `<article class="card frag" style="--i:${i}">
-    <header><h3>${i}★ → ${i + 1}★</h3><div class="total">${total}<small>fragments</small></div></header>
-    <ol class="steps">${steps.map((v, s) => `<li><small>Step ${s + 1}</small>${v}</li>`).join("")}</ol>
+    <header><h3>${i}★ → ${i + 1}★</h3><div class="total">${total}<small>${t("fragments")}</small></div></header>
+    <ol class="steps">${steps.map((v, s) => `<li><small>${t("step")} ${s + 1}</small>${v}</li>`).join("")}</ol>
     <div class="meter"><i style="width:${(running / grandTotal) * 100}%"></i></div>
-    <p class="cum">${running} of ${grandTotal} from 0★</p>
+    <p class="cum">${t("cumul", running, grandTotal)}</p>
   </article>`;
 }).join("");
+}
 
 /* Calculator: a level is the number of steps done, 0 (0★) to 25 (5★) */
 const costs = FRAGMENTS.flat();
-const levelName = (n) => n % 5 ? `${Math.floor(n / 5)}★ + step ${n % 5}` : `${n / 5}★`;
+const levelName = (n) => n % 5 ? `${Math.floor(n / 5)}★ + ${t("step").toLowerCase()} ${n % 5}` : `${n / 5}★`;
 const level = { from: 0, to: costs.length };
 
 /* One star is five kite-shaped branches around the centre, top first, then left to right (counter-clockwise) */
@@ -34,7 +36,7 @@ const starRow = (side) => FRAGMENTS.map((steps, s) => `
   <figure>
     <svg viewBox="0 0 100 100">${steps.map((cost, i) => `
       <path class="branch" d="${branch(i)}" data-n="${s * 5 + i + 1}" role="button" tabindex="0"
-        aria-label="${side}: ${s}★ to ${s + 1}★, step ${i + 1}"><title>Step ${i + 1}: ${cost} fragments</title></path>`).join("")}
+        aria-label="${side}: ${t("branchLabel", s, i + 1)}"><title>${t("step")} ${i + 1}: ${cost} ${t("fragments")}</title></path>`).join("")}
     </svg>
     <figcaption>${s + 1}★</figcaption>
   </figure>`).join("");
@@ -67,7 +69,6 @@ function pick(side, n) {
 
 for (const side of ["from", "to"]) {
   const row = $(`#${side} .star-row`);
-  row.innerHTML = starRow(side === "from" ? "From" : "To");
   const choose = (e) => {
     const p = e.target.closest(".branch");
     if (!p) return;
@@ -78,42 +79,47 @@ for (const side of ["from", "to"]) {
   row.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") choose(e); });
 }
 $("#calc").addEventListener("submit", (e) => e.preventDefault());
-calculate();
+function renderStars() {
+  for (const side of ["from", "to"]) $(`#${side} .star-row`).innerHTML = starRow(t(side));
+  calculate();
+}
 
 /* Watchtower */
-const needs = (list) => list.map(([n, v]) => `<li>${esc(n)} <b>${v}</b></li>`).join("");
-$("#list-tower").innerHTML = WATCHTOWER.map(([level, list], i) => `
-  <article class="card level" style="--i:${i}">
-    <span class="num">${level}</span>
-    <ul class="needs">${list.length ? needs(list) : "<li>No building required</li>"}</ul>
-  </article>`).join("");
-$("#list-industry").innerHTML = INDUSTRY.map(([tier, list, parts], i) => `
-  <article class="card level" style="--i:${i}">
-    <span class="num">${tier}</span>
-    <ul class="needs">${needs(list)}<li class="parts">${parts} Precision Parts</li></ul>
-  </article>`).join("");
+const needs = (list) => list.map(([n, v]) => `<li>${esc(tr(n))} <b>${v}</b></li>`).join("");
+function renderTower() {
+  $("#list-tower").innerHTML = WATCHTOWER.map(([level, list], i) => `
+    <article class="card level" style="--i:${i}">
+      <span class="num">${level}</span>
+      <ul class="needs">${list.length ? needs(list) : `<li>${t("noBuilding")}</li>`}</ul>
+    </article>`).join("");
+  $("#list-industry").innerHTML = INDUSTRY.map(([tier, list, parts], i) => `
+    <article class="card level" style="--i:${i}">
+      <span class="num">${tier}</span>
+      <ul class="needs">${needs(list)}<li class="parts">${lang === "fr" ? parts.replace(",", "\u202f") : parts} ${t("parts")}</li></ul>
+    </article>`).join("");
+}
 
 /* Heroes */
 const heroCard = (h, i) => `
   <article class="card hero" data-troop="${h.troop}" style="--i:${i}">
-    <div class="tags"><span class="tag">${h.troop}</span><span>${h.unlock}</span></div>
+    <div class="tags"><span class="tag">${t(h.troop)}</span><span>${h.unlock.replace("Day", t("day"))}</span></div>
     <h3>${esc(h.name)}</h3>
-    <p class="skill">${esc(h.skill)}</p>
-    <p class="passive"><span class="label">Passive</span>${esc(h.passive)}</p>
-    <span class="label">Star bonus</span>
-    <ul class="bonus">${h.stars.map((t, s) => `<li><b>${s + 1}★</b><span>${esc(t)}</span></li>`).join("")}</ul>
+    <p class="skill">${esc(tr(h.skill))}</p>
+    <p class="passive"><span class="label">${t("passive")}</span>${esc(tr(h.passive))}</p>
+    <span class="label">${t("starBonus")}</span>
+    <ul class="bonus">${h.stars.map((x, s) => `<li><b>${s + 1}★</b><span>${esc(tr(x))}</span></li>`).join("")}</ul>
   </article>`;
 
 let troop = "";
 function renderHeroes() {
-  const q = $("#q").value.trim().toLowerCase();
+  const q = plain($("#q").value.trim());
   const found = HEROES.filter((h) =>
     (!troop || h.troop === troop) &&
-    [h.name, h.skill, h.passive, ...h.stars].join(" ").toLowerCase().includes(q));
+    plain([h.name, ...[h.skill, h.passive, ...h.stars].map(tr)].join(" ")).includes(q));
   $("#list-heroes").innerHTML = [1, 2, 3, 4].map((season) => {
     const list = found.filter((h) => h.season === season);
     return list.length
-      ? `<h3 class="season">Season ${season}</h3><div class="grid heroes-grid">${list.map(heroCard).join("")}</div>`
+      ? `<h3 class="season">${t("season")} ${season}</h3><div class="grid heroes-grid">${list.map(heroCard).join("")}</div>`
       : "";
   }).join("");
   $("#empty").hidden = found.length > 0;
@@ -124,7 +130,44 @@ $$(".filter").forEach((b) => b.addEventListener("click", () => {
   $$(".filter").forEach((x) => x.setAttribute("aria-pressed", x === b));
   renderHeroes();
 }));
-renderHeroes();
+
+/* Language */
+function setLang(next) {
+  lang = next;
+  try { localStorage.setItem("lang", lang); } catch {}
+  document.documentElement.lang = lang;
+  $$("[data-i18n]").forEach((el) => (el.textContent = t(el.dataset.i18n)));
+  $$("[data-i18n-aria]").forEach((el) => el.setAttribute("aria-label", t(el.dataset.i18nAria)));
+  $$("[data-i18n-ph]").forEach((el) => (el.placeholder = t(el.dataset.i18nPh)));
+  $("#lang-btn").innerHTML = `${LANGS[lang].flag}<span>${lang.toUpperCase()}</span><i aria-hidden="true">▾</i>`;
+  $("#lang-btn").setAttribute("aria-label", `${t("language")}: ${LANGS[lang].name}`);
+  $$("#lang-menu button").forEach((b) => b.setAttribute("aria-current", b.dataset.lang === lang));
+  $$(".view").forEach((v) => v.classList.remove("enter"));
+  renderFragments();
+  renderStars();
+  renderTower();
+  renderHeroes();
+}
+const menu = $("#lang-menu");
+const openMenu = (open) => {
+  menu.hidden = !open;
+  $("#lang-btn").setAttribute("aria-expanded", open);
+};
+menu.innerHTML = Object.entries(LANGS).map(([code, l]) =>
+  `<li><button type="button" data-lang="${code}" aria-label="${l.name}">${l.flag}<span>${code.toUpperCase()}</span></button></li>`).join("");
+$("#lang-btn").addEventListener("click", () => openMenu(menu.hidden));
+menu.addEventListener("click", (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  setLang(b.dataset.lang);
+  openMenu(false);
+  $("#lang-btn").focus();
+});
+document.addEventListener("click", (e) => { if (!e.target.closest(".lang")) openMenu(false); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") openMenu(false); });
+let saved;
+try { saved = localStorage.getItem("lang"); } catch {}
+setLang(LANGS[saved] ? saved : navigator.language.startsWith("fr") ? "fr" : "en");
 
 /* Views */
 const VIEWS = ["fragments", "tower", "heroes"];

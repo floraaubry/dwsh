@@ -12,7 +12,11 @@
 <body>
 <header class="top">
   <div class="wrap">
-    <p class="kicker">Survivor field manual</p>
+    <div class="lang">
+      <button type="button" id="lang-btn" aria-haspopup="true" aria-expanded="false" aria-controls="lang-menu"></button>
+      <ul id="lang-menu" hidden></ul>
+    </div>
+    <p class="kicker" data-i18n="kicker">Survivor field manual</p>
     <h1>Dark War <span>Survival</span> Helper</h1>
   </div>
 </header>
@@ -20,9 +24,9 @@
   <div class="wrap">
     <div class="tabs" role="tablist">
       <span class="ink" aria-hidden="true"></span>
-      <button role="tab" data-view="fragments">Fragments</button>
-      <button role="tab" data-view="tower">Watchtower</button>
-      <button role="tab" data-view="heroes">Heroes</button>
+      <button role="tab" data-view="fragments" data-i18n="tabFragments">Fragments</button>
+      <button role="tab" data-view="tower" data-i18n="tabTower">Watchtower</button>
+      <button role="tab" data-view="heroes" data-i18n="tabHeroes">Heroes</button>
     </div>
   </div>
 </nav>
@@ -30,55 +34,56 @@
 <main class="wrap">
   <section class="view" id="v-fragments">
     <div class="head">
-      <h2>Hero fragments</h2>
-      <p>Orange universal fragments for each star and step. Hero unlock not included.</p>
+      <h2 data-i18n="fragTitle">Hero fragments</h2>
+      <p data-i18n="fragIntro">Orange universal fragments for each star and step. Hero unlock not included.</p>
     </div>
     <form class="calc" id="calc">
-      <h3>Fragment calculator</h3>
-      <p class="hint">Tap a star branch to set a level. Tap it again to go back one step.</p>
-      <div class="picker" id="from"><p class="picker-title">From <b></b></p><div class="star-row" role="group" aria-label="From level"></div></div>
-      <div class="picker" id="to"><p class="picker-title">To <b></b></p><div class="star-row" role="group" aria-label="To level"></div></div>
-      <output class="result" aria-live="polite"><b id="need"></b><span>fragments needed</span></output>
+      <h3 data-i18n="calcTitle">Fragment calculator</h3>
+      <p class="hint" data-i18n="hint">Tap a star branch to set a level. Tap it again to go back one step.</p>
+      <div class="picker" id="from"><p class="picker-title"><span data-i18n="from">From</span> <b></b></p><div class="star-row" role="group" aria-label="From level" data-i18n-aria="fromLevel"></div></div>
+      <div class="picker" id="to"><p class="picker-title"><span data-i18n="to">To</span> <b></b></p><div class="star-row" role="group" aria-label="To level" data-i18n-aria="toLevel"></div></div>
+      <output class="result" aria-live="polite"><b id="need"></b><span data-i18n="needed">fragments needed</span></output>
     </form>
     <div class="grid stars-grid" id="list-fragments"></div>
   </section>
 
   <section class="view" id="v-tower" hidden>
     <div class="head">
-      <h2>Watchtower</h2>
-      <p>Buildings to upgrade before each level.</p>
+      <h2 data-i18n="towerTitle">Watchtower</h2>
+      <p data-i18n="towerIntro">Buildings to upgrade before each level.</p>
     </div>
     <div class="grid levels" id="list-tower"></div>
     <div class="head">
-      <h2>Industry tiers</h2>
-      <p>After level 30. Each tier has 5 notches. 15,800 Precision Parts for all ten.</p>
+      <h2 data-i18n="indTitle">Industry tiers</h2>
+      <p data-i18n="indIntro">After level 30. Each tier has 5 notches. 15,800 Precision Parts for all ten.</p>
     </div>
     <div class="grid levels" id="list-industry"></div>
   </section>
 
   <section class="view" id="v-heroes" hidden>
     <div class="head">
-      <h2>Orange heroes</h2>
-      <p>Seasons 1 to 4.</p>
+      <h2 data-i18n="heroTitle">Orange heroes</h2>
+      <p data-i18n="heroIntro">Seasons 1 to 4.</p>
     </div>
     <div class="tools">
       <label class="search">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
-        <input id="q" type="search" placeholder="Search a hero or a skill" aria-label="Search a hero or a skill" autocomplete="off">
+        <input id="q" type="search" placeholder="Search a hero or a skill" aria-label="Search a hero or a skill" data-i18n-aria="search" data-i18n-ph="search" autocomplete="off">
       </label>
-      <div class="chips" role="group" aria-label="Troop type">
-        <button class="filter" data-troop="" aria-pressed="true">All</button>
-        <button class="filter" data-troop="Fighter" aria-pressed="false">Fighter</button>
-        <button class="filter" data-troop="Shooter" aria-pressed="false">Shooter</button>
-        <button class="filter" data-troop="Rider" aria-pressed="false">Rider</button>
+      <div class="chips" role="group" aria-label="Troop type" data-i18n-aria="troopType">
+        <button class="filter" data-troop="" aria-pressed="true" data-i18n="All">All</button>
+        <button class="filter" data-troop="Fighter" aria-pressed="false" data-i18n="Fighter">Fighter</button>
+        <button class="filter" data-troop="Shooter" aria-pressed="false" data-i18n="Shooter">Shooter</button>
+        <button class="filter" data-troop="Rider" aria-pressed="false" data-i18n="Rider">Rider</button>
       </div>
     </div>
     <div id="list-heroes"></div>
-    <p class="empty" id="empty" hidden>No hero matches. Try another name or choose All.</p>
+    <p class="empty" id="empty" hidden data-i18n="empty">No hero matches. Try another name or choose All.</p>
   </section>
 </main>
 
 <script src="data.js"></script>
+<script src="i18n.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
