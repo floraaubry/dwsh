@@ -33,6 +33,13 @@
       <h2>Hero fragments</h2>
       <p>Orange universal fragments for each star and step. Hero unlock not included.</p>
     </div>
+    <form class="calc" id="calc">
+      <h3>Fragment calculator</h3>
+      <p class="hint">Tap a star branch to set a level. Tap it again to go back one step.</p>
+      <div class="picker" id="from"><p class="picker-title">From <b></b></p><div class="star-row" role="group" aria-label="From level"></div></div>
+      <div class="picker" id="to"><p class="picker-title">To <b></b></p><div class="star-row" role="group" aria-label="To level"></div></div>
+      <output class="result" aria-live="polite"><b id="need"></b><span>fragments needed</span></output>
+    </form>
     <div class="grid stars-grid" id="list-fragments"></div>
   </section>
 

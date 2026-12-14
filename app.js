@@ -16,6 +16,70 @@ $("#list-fragments").innerHTML = FRAGMENTS.map((steps, i) => {
   </article>`;
 }).join("");
 
+/* Calculator: a level is the number of steps done, 0 (0★) to 25 (5★) */
+const costs = FRAGMENTS.flat();
+const levelName = (n) => n % 5 ? `${Math.floor(n / 5)}★ + step ${n % 5}` : `${n / 5}★`;
+const level = { from: 0, to: costs.length };
+
+/* One star is five kite-shaped branches around the centre, top first, then left to right (counter-clockwise) */
+const point = (deg, r) => {
+  const a = (deg * Math.PI) / 180;
+  return `${(50 + r * Math.cos(a)).toFixed(1)} ${(52 + r * Math.sin(a)).toFixed(1)}`;
+};
+const branch = (i) => {
+  const a = -90 - i * 72;
+  return `M50 52L${point(a - 36, 21)}L${point(a, 49)}L${point(a + 36, 21)}Z`;
+};
+const starRow = (side) => FRAGMENTS.map((steps, s) => `
+  <figure>
+    <svg viewBox="0 0 100 100">${steps.map((cost, i) => `
+      <path class="branch" d="${branch(i)}" data-n="${s * 5 + i + 1}" role="button" tabindex="0"
+        aria-label="${side}: ${s}★ to ${s + 1}★, step ${i + 1}"><title>Step ${i + 1}: ${cost} fragments</title></path>`).join("")}
+    </svg>
+    <figcaption>${s + 1}★</figcaption>
+  </figure>`).join("");
+
+function calculate() {
+  const a = level.from, b = level.to;
+  const sum = (x, y) => costs.slice(x, y).reduce((t, v) => t + v, 0);
+  for (const side of ["from", "to"]) {
+    $(`#${side} .picker-title b`).textContent = levelName(level[side]);
+    $$(`#${side} .branch`).forEach((p) => {
+      const n = Number(p.dataset.n);
+      const on = n <= level[side];
+      p.classList.toggle("on", on);
+      p.classList.toggle("owned", on && side === "to" && n <= a);
+      p.setAttribute("aria-pressed", on);
+    });
+  }
+  $("#need").textContent = sum(a, b);
+}
+
+function pick(side, n) {
+  level[side] = level[side] === n ? n - 1 : n;
+  /* keep the target at or above the start */
+  if (level.from > level.to) {
+    if (side === "from") level.to = level.from;
+    else level.from = level.to;
+  }
+  calculate();
+}
+
+for (const side of ["from", "to"]) {
+  const row = $(`#${side} .star-row`);
+  row.innerHTML = starRow(side === "from" ? "From" : "To");
+  const choose = (e) => {
+    const p = e.target.closest(".branch");
+    if (!p) return;
+    e.preventDefault();
+    pick(side, Number(p.dataset.n));
+  };
+  row.addEventListener("click", choose);
+  row.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") choose(e); });
+}
+$("#calc").addEventListener("submit", (e) => e.preventDefault());
+calculate();
+
 /* Watchtower */
 const needs = (list) => list.map(([n, v]) => `<li>${esc(n)} <b>${v}</b></li>`).join("");
 $("#list-tower").innerHTML = WATCHTOWER.map(([level, list], i) => `

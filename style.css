@@ -84,6 +84,28 @@ h2 { margin: 0; font: 700 30px/1.1 var(--display); text-transform: uppercase; le
 .bonus b { color: var(--amber); }
 .empty { padding: 40px 0; text-align: center; color: var(--muted); }
 
+.calc { margin-bottom: 18px; padding: 20px; border: 1px solid rgb(255 90 44 / .5); border-radius: 16px; background: linear-gradient(135deg, #2a1410, var(--panel) 60%); }
+.calc h3 { margin: 0 0 14px; font: 700 22px var(--display); text-transform: uppercase; letter-spacing: .04em; }
+.hint { margin: -8px 0 16px; color: var(--muted); font-size: 13px; }
+.picker + .picker { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
+.picker-title { margin: 0 0 8px; color: var(--muted); font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+.picker-title b { margin-left: 8px; color: var(--text); font: 700 18px var(--display); letter-spacing: .04em; }
+.star-row { display: grid; grid-template-columns: repeat(5, minmax(0, 120px)); justify-content: space-between; gap: 8px; }
+.star-row figure { margin: 0; text-align: center; }
+.star-row svg { display: block; width: 100%; overflow: visible; }
+.star-row figcaption { color: var(--muted); font: 700 14px var(--display); }
+.branch { fill: #0e1011; stroke: #565b61; stroke-width: 1.5; stroke-linejoin: round; cursor: pointer; transition: fill .2s; }
+.branch:hover { fill: #5a2a1c; }
+.branch.on { fill: var(--amber); stroke: #0b0c0d; }
+#to .branch.on { fill: var(--ember); }
+#to .branch.on.owned { fill: #6d5526; }
+.branch.on:hover, #to .branch.on:hover { filter: brightness(1.2); }
+.branch:focus { outline: none; }
+.branch:focus-visible { stroke: #fff; stroke-width: 4; }
+@media (max-width: 559px) { .star-row { grid-template-columns: repeat(6, 1fr); } .star-row figure { grid-column: span 2; } .star-row figure:nth-child(4) { grid-column: 2 / span 2; } }
+.result { display: flex; align-items: baseline; justify-content: flex-end; gap: 8px; margin-top: 18px; color: var(--muted); }
+.result b { color: var(--amber); font: 700 52px/.9 var(--display); font-variant-numeric: tabular-nums; }
+
 /* view change */
 .view.enter > * { animation: rise .45s both cubic-bezier(.2, .8, .2, 1); }
 .view.enter .card { animation: rise .5s both cubic-bezier(.2, .8, .2, 1); animation-delay: calc(min(var(--i), 12) * 40ms); }
